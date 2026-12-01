@@ -48,7 +48,7 @@ footer{margin-top:40px;font-size:11px;color:var(--faint)}
 /* ===== gallery walk ===== */
 #walk{position:relative;height:calc(100vh + var(--len,9000px))}
 #walk .sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#f3f2ee}
-#gl{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
 #gl.hand{cursor:pointer}
 .hud{position:absolute;left:0;right:0;pointer-events:none;font-family:"Zen Kaku Gothic New","Helvetica Neue",sans-serif;color:#1b1b1b}
 .hud.top{top:0;display:flex;justify-content:space-between;padding:18px 22px;font-size:12px;letter-spacing:.14em}
@@ -382,6 +382,33 @@ addEventListener("resize", resize); resize();
 function onScroll() { const y = scrollY - walkEl.offsetTop; tgtX = X0 + Math.max(0, Math.min(y / PX, X1 - X0)); document.getElementById("intro").style.opacity = Math.max(0, 1 - Math.max(0, y) / 260); }
 addEventListener("scroll", onScroll, {passive: true}); onScroll(); camX = tgtX;
 addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; tgtYaw = (e.clientX / innerWidth - .5) * -.12; tgtPitch = (e.clientY / innerHeight - .5) * -.05; });
+
+/* 横の操作も歩く：トラックパッドの横スワイプ・指の横スワイプ・左右キー */
+const inWalk = () => { const r = walkEl.getBoundingClientRect(); return r.top <= 1 && r.bottom >= innerHeight - 1; };
+const stickyEl = walkEl.querySelector(".sticky");
+stickyEl.addEventListener("wheel", e => {
+  if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || card.classList.contains("open")) return;
+  e.preventDefault(); scrollBy(0, e.deltaX * (e.deltaMode === 1 ? 16 : 1));
+}, {passive: false});
+let tx = 0, ty = 0, lastX = 0, lastT = 0, vel = 0, axis = "", glide = 0;
+stickyEl.addEventListener("touchstart", e => { const t = e.touches[0]; tx = lastX = t.clientX; ty = t.clientY; lastT = performance.now(); axis = ""; vel = 0; cancelAnimationFrame(glide); }, {passive: true});
+stickyEl.addEventListener("touchmove", e => {
+  if (e.touches.length !== 1 || card.classList.contains("open")) return;
+  const t = e.touches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+  if (!axis && Math.hypot(dx, dy) > 8) axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+  if (axis !== "x") return;
+  e.preventDefault();
+  const now = performance.now(), step = t.clientX - lastX;
+  scrollBy(0, -step * 1.6); vel = Math.max(-36, Math.min(36, .6 * vel + .4 * (-step * 1.6 / Math.max(8, now - lastT) * 16))); lastX = t.clientX; lastT = now;
+}, {passive: false});
+stickyEl.addEventListener("touchend", () => {
+  if (axis !== "x" || RM) return;
+  const go = () => { if (Math.abs(vel) < .5) return; scrollBy(0, vel); vel *= .94; glide = requestAnimationFrame(go); }; go();
+});
+addEventListener("keydown", e => {
+  if (!inWalk() || card.classList.contains("open") || !/^Arrow(Left|Right)$/.test(e.key)) return;
+  e.preventDefault(); const i = Math.max(0, Math.min(N - 1, Math.round((X0 + (scrollY - walkEl.offsetTop) / PX) / S) + (e.key === "ArrowRight" ? 1 : -1))); goTo(i * S);
+});
 
 /* クリックで近づく → 札を開く */
 const ray = new THREE.Raycaster(), v2 = new THREE.Vector2();
