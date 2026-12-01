@@ -54,12 +54,12 @@ footer{margin-top:40px;font-size:11px;color:var(--faint)}
 .hud.top{top:0;display:flex;justify-content:space-between;padding:18px 22px;font-size:12px;letter-spacing:.14em}
 .hud.top b{font-weight:500}
 .hud.top .r{text-align:right;font-variant-numeric:tabular-nums;line-height:1.7}
-.hud.bot{bottom:0;padding:0 22px 18px}
+.hud.bot{bottom:0;padding:48px 22px 18px;background:linear-gradient(to top,rgba(234,232,227,.94) 55%,rgba(234,232,227,0))}
 #here{font-family:"Shippori Mincho",serif;font-size:clamp(22px,4.4vw,34px);font-variant-numeric:tabular-nums;letter-spacing:.02em;transition:opacity .4s}
 #hereSt{font-size:11px;letter-spacing:.18em;color:#666;margin-top:2px;min-height:1.3em}
 #ticks{margin-top:12px;display:grid;grid-template-columns:repeat(100,1fr);gap:2px;height:16px;pointer-events:auto}
-#ticks i{display:block;background:#cfccc4;cursor:pointer;transform-origin:bottom;transition:transform .25s,background .25s}
-#ticks i.sold{background:#c8102e}#ticks i.gone{background:transparent;box-shadow:inset 0 0 0 1px #cfccc4}
+#ticks i{display:block;background:#b4afa4;cursor:pointer;transform-origin:bottom;transition:transform .25s,background .25s}
+#ticks i.sold{background:#c8102e}#ticks i.gone{background:transparent;box-shadow:inset 0 0 0 1px #b4afa4}
 #ticks i.live{background:#111}#ticks i.on{transform:scaleY(1.9);background:#111}
 #ticks i:hover{transform:scaleY(1.6)}
 #intro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;transition:opacity .6s}
@@ -84,7 +84,7 @@ footer{margin-top:40px;font-size:11px;color:var(--faint)}
 #card .lab a.b{display:inline-block;margin-top:14px;padding:12px 18px;background:#111;color:#fff;text-decoration:none;letter-spacing:.14em;font-size:12px}
 #card:not(.open) .x{display:none}
 #card .x{position:absolute;top:18px;right:22px;font:12px "Zen Kaku Gothic New",sans-serif;letter-spacing:.16em;background:none;border:0;cursor:pointer;color:#333}
-@media (max-width:640px){#card .box{flex-direction:column;align-items:center;gap:20px}#card .lab{text-align:center}.hud.top{padding:14px 16px}.hud.bot{padding:0 16px 14px}#skip{right:16px}#ticks{gap:1px}}
+@media (max-width:640px){.hud.bot{padding:40px 16px 14px}#ticks{height:20px}#here{font-size:26px}#card .box{flex-direction:column;align-items:center;gap:20px}#card .lab{text-align:center}.hud.top{padding:14px 16px}#skip{right:16px}#ticks{gap:1px}}
 .no3d #walk{display:none}.has3d .stage{display:none}
 main{position:relative;background:var(--bg);padding-top:64px}
 .rv{opacity:0;transform:translateY(22px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.1,1)}.rv.in{opacity:1;transform:none}
@@ -266,7 +266,7 @@ if (!DEMO && CONFIG.contract) { readChain().then(render); setInterval(readChain,
 <script>
 /* ===== 3D gallery walk（Ruinart × Shrigley "The Unconventional Gallery" の歩くギャラリーの型） ===== */
 (function(){
-const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches, TOUCH = matchMedia("(hover: none)").matches;
 const cv = document.getElementById("gl");
 let gl; try { gl = window.THREE && (cv.getContext("webgl2") || cv.getContext("webgl")); } catch(e) {}
 if (!gl) { document.documentElement.classList.add("no3d"); return; }
@@ -290,16 +290,16 @@ const noise = (g, w, h, base, amp, n) => { g.fillStyle = base; g.fillRect(0, 0, 
 /* 部屋：白い壁・コンクリートの床・天窓 */
 const L = X1 - X0 + 40, CX = (X0 + X1) / 2;
 const wallM = new THREE.MeshStandardMaterial({color: 0xd4d0c6, roughness: .95});
-const wall = new THREE.Mesh(new THREE.PlaneGeometry(L, 8), wallM); wall.position.set(CX, 4, 0); wall.receiveShadow = true; scene.add(wall);
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(L, 11), wallM); wall.position.set(CX, 5.5, 0); wall.receiveShadow = true; scene.add(wall);
 const floorT = cvs(1024, 1024, (g, w, h) => { noise(g, w, h, "#bdb9b1", .09, 60000); g.strokeStyle = "rgba(0,0,0,.08)"; g.lineWidth = 2; for (let x = 0; x <= w; x += 256) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); } });
 floorT.wrapS = floorT.wrapT = THREE.RepeatWrapping; floorT.repeat.set(L / 6, 3); floorT.anisotropy = 16;
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(L, 18), new THREE.MeshStandardMaterial({map: floorT, roughness: .55, metalness: 0}));
 floor.rotation.x = -Math.PI / 2; floor.position.set(CX, 0, 9); floor.receiveShadow = true; scene.add(floor);
-const ceil = new THREE.Mesh(new THREE.PlaneGeometry(L, 18), new THREE.MeshStandardMaterial({color: 0xf6f5f1, roughness: 1}));
-ceil.rotation.x = Math.PI / 2; ceil.position.set(CX, 4.4, 9); scene.add(ceil);
+const ceil = new THREE.Mesh(new THREE.PlaneGeometry(L, 18), new THREE.MeshBasicMaterial({color: 0xe2dfd8}));
+ceil.rotation.x = Math.PI / 2; ceil.position.set(CX, 5.4, 9); scene.add(ceil);
 const skyM = new THREE.MeshBasicMaterial({color: 0xffffff});
 const skies = [];
-for (let x = X0 - 6; x < X1 + 6; x += 7) { const m = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 2.2), skyM.clone()); m.rotation.x = Math.PI / 2; m.position.set(x, 4.39, 2.4); scene.add(m); skies.push(m); }
+for (let x = X0 - 6; x < X1 + 6; x += 7) { const m = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 2.2), skyM.clone()); m.rotation.x = Math.PI / 2; m.position.set(x, 5.39, 2.4); scene.add(m); skies.push(m); }
 const skirt = new THREE.Mesh(new THREE.BoxGeometry(L, .08, .02), new THREE.MeshStandardMaterial({color: 0xe8e6e0})); skirt.position.set(CX, .04, .01); scene.add(skirt);
 
 scene.add(new THREE.HemisphereLight(0xffffff, 0xbdb6a8, .55));
@@ -315,12 +315,15 @@ function wallText(lines, x, w, h, align) {
     let y = 0; lines.forEach(([txt, size, font, gap]) => { g.font = `${size}px ${font}`; g.fillText(txt, align === "center" ? W / 2 : 0, y); y += size * (gap || 1.5); });
   });
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({map: t, transparent: true, roughness: 1}));
-  m.position.set(x, 1.9, .006); scene.add(m);
+  m.position.set(x, 1.9, .006); scene.add(m); return m;
 }
 const MIN = '"Shippori Mincho", serif', GO = '"Zen Kaku Gothic New", sans-serif';
+const WT = {land: [], port: []};
 document.fonts.ready.then(() => {
-  wallText([["定価", 230, MIN, 1.25], ["《使える値段》", 150, MIN, 1.9], ["Teika, Usable Prices, 2026", 54, GO, 1.7], ["100 prices, ¥1,000,000 – ¥10,900,000", 54, GO, 1.7], ["Each price can be paid once. Unpaid prices are gone.", 54, GO]], X0, 3.9, 2.25);
-  wallText([["私が付ける値段は、これで全部です。", 92, MIN, 1.9], ["一覧が尽きたら、もう売りません。", 92, MIN, 2.4], ["These are all the prices I will ever ask.", 50, GO, 1.7], ["When the list is empty, I stop selling.", 50, GO]], X1, 3.9, 1.86);
+  WT.port.push(wallText([["定価", 260, MIN, 1.2], ["《使える値段》", 170, MIN, 1.9], ["Teika, Usable Prices, 2026", 66, GO, 1.75], ["100 prices,", 66, GO, 1.75], ["¥1,000,000 – ¥10,900,000", 66, GO, 1.75], ["Each price can be paid once.", 66, GO, 1.75], ["Unpaid prices are gone.", 66, GO]], X0, 2.3, 2.3));
+  WT.port.push(wallText([["私が付ける値段は、", 120, MIN, 1.6], ["これで全部です。", 120, MIN, 2.0], ["一覧が尽きたら、", 120, MIN, 1.6], ["もう売りません。", 120, MIN, 2.4], ["These are all the prices I will ever ask.", 58, GO, 1.7], ["When the list is empty, I stop selling.", 58, GO]], X1, 2.3, 1.85));
+  WT.land.push(wallText([["定価", 230, MIN, 1.25], ["《使える値段》", 150, MIN, 1.9], ["Teika, Usable Prices, 2026", 54, GO, 1.7], ["100 prices, ¥1,000,000 – ¥10,900,000", 54, GO, 1.7], ["Each price can be paid once. Unpaid prices are gone.", 54, GO]], X0, 3.9, 2.25));
+  WT.land.push(wallText([["私が付ける値段は、これで全部です。", 92, MIN, 1.9], ["一覧が尽きたら、もう売りません。", 92, MIN, 2.4], ["These are all the prices I will ever ask.", 50, GO, 1.7], ["When the list is empty, I stop selling.", 50, GO]], X1, 3.9, 1.86));
 });
 
 /* 100枚の紙・キャプション・赤丸 */
@@ -419,8 +422,9 @@ function frame(now) {
   const portrait = cam.aspect < .8;
   /* 題名と最後の壁は全体が入る距離まで下がる */
   const tanH = Math.tan(cam.fov * Math.PI / 360) * cam.aspect;
-  const baseZ = Math.max(4.3, 2.5 / (2 * tanH));
-  const fitT = Math.max(4.3, 4.6 / (2 * tanH)), fitE = Math.max(4.3, 4.6 / (2 * tanH));
+  const baseZ = portrait ? 1.95 / (2 * tanH) : Math.max(4.3, 2.5 / (2 * tanH));
+  const fitT = portrait ? 2.75 / (2 * tanH) : Math.max(4.3, 4.6 / (2 * tanH)), fitE = fitT;
+  WT.port.forEach(m => m.visible = portrait); WT.land.forEach(m => m.visible = !portrait);
   const sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   const wT = 1 - sm(X0 + 2, -.6, camX), wE = sm((N - 1) * S + .6, X1 - 2.4, camX);
   const z0 = baseZ + (fitT - baseZ) * wT + (fitE - baseZ) * wE;
@@ -428,7 +432,8 @@ function frame(now) {
   const th = -(portrait ? .2 : .36) * (1 - zoom) + yaw * (1 - zoom), d = lerp(z0, portrait ? 2.6 : 1.9, zoom);
   cam.rotation.set(0, 0, 0); cam.rotation.order = "YXZ";
   cam.rotation.y = th; cam.rotation.x = (-.05 + pitch) * (1 - zoom);
-  cam.position.set(camX + Math.sin(th) * d, 1.58 + bob, Math.cos(th) * d);
+  const off = portrait ? .32 * (1 - wT) * (1 - wE) * (1 - zoom) : 0;
+  cam.position.set(camX + off + Math.sin(th) * d, (portrait ? 1.7 : 1.58) + bob, Math.cos(th) * d);
   sun.position.set(camX - 3, 9, 6); sun.target.position.set(camX, 1, 0);
 
   const st = window.__st || [];
@@ -454,7 +459,7 @@ function frame(now) {
   const inGal = camX > -1.4 && camX < (N - 1) * S + 1.4;
   const he = document.getElementById("here"), hs = document.getElementById("hereSt");
   he.style.opacity = inGal ? 1 : 0;
-  if (inGal) { he.textContent = "¥" + yenS(CONFIG.list[near]); hs.textContent = `${near + 1} / ${N} · ${ST_EN[st[near] || "open"]}`; } else hs.textContent = "";
+  if (inGal) { he.textContent = "¥" + yenS(CONFIG.list[near]); hs.textContent = `${near + 1} / ${N} · ${ST_EN[st[near] || "open"]}` + (TOUCH ? " · TAP TO VIEW" : ""); } else hs.textContent = "";
   tk.forEach((t, i) => t.className = (st[i] || "open") + (i === near && inGal ? " on" : ""));
   const left = st.filter(x => x === "open" || x === "live").length, cap = CONFIG.list.reduce((s, p, i) => st[i] === "gone" ? s : s + p, 0);
   document.getElementById("hudR").innerHTML = `${left} / ${N} REMAINING<br>LIFETIME MAX ¥${yenS(cap)}`;
