@@ -253,8 +253,7 @@ function render() {
   }).join("");
 
   window.__st = st;
-  const cap = CONFIG.list.reduce((s, p, i) => st[i] === "gone" ? s : s + p, 0);
-  $("count").innerHTML = `<span>残り ${nLeft} / ${CONFIG.list.length}</span><span>売れた ${nSold}</span><span>消えた ${nGone}</span><span>生涯の上限 / LIFETIME MAX ${yen(cap)}</span>`;
+  $("count").innerHTML = `<span>残り ${nLeft} / ${CONFIG.list.length}</span><span>売れた ${nSold}</span><span>消えた ${nGone}</span><span>${CONFIG.list.length}の値段・${yen(Math.min(...CONFIG.list))}から</span>`;
 }
 
 $("proof").innerHTML = "<a href=prices.txt style=color:inherit>list</a> sha-256 " + CONFIG.listSha256 + (CONFIG.signatureUrl ? ` · <a href="${CONFIG.signatureUrl}" style="color:inherit">signature</a>` : "");
@@ -488,8 +487,8 @@ function frame(now) {
   he.style.opacity = inGal ? 1 : 0;
   if (inGal) { he.textContent = "¥" + yenS(CONFIG.list[near]); hs.textContent = `${near + 1} / ${N} · ${ST_EN[st[near] || "open"]}` + (TOUCH ? " · TAP TO VIEW" : ""); } else hs.textContent = "";
   tk.forEach((t, i) => t.className = (st[i] || "open") + (i === near && inGal ? " on" : ""));
-  const left = st.filter(x => x === "open" || x === "live").length, cap = CONFIG.list.reduce((s, p, i) => st[i] === "gone" ? s : s + p, 0);
-  document.getElementById("hudR").innerHTML = `${left} / ${N} REMAINING<br>LIFETIME MAX ¥${yenS(cap)}`;
+  const left = st.filter(x => x === "open" || x === "live").length;
+  document.getElementById("hudR").innerHTML = `${left} / ${N} REMAINING<br>${N} PRICES FROM ¥${yenS(Math.min(...CONFIG.list))}`;
   R.render(scene, cam);
 }
 requestAnimationFrame(frame);
