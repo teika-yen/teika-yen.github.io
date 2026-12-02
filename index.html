@@ -196,6 +196,25 @@ const CONFIG = {
 /* ================================================ */
 
 const q = new URLSearchParams(location.search);
+/* 訪問を数える（日別の表示回数・日別のブラウザ数・初回のブラウザ数・来た元）。?nocount を一度開いたブラウザは以後数えない（作家・AI の確認用） */
+(() => {
+  const ok = location.hostname === "teika-yen.github.io", V = "https://abacus.jasoncameron.dev/hit/teika-yen-visits/";
+  let skip = !ok;
+  try { if (q.has("nocount")) localStorage.setItem("teika-nocount", "1"); skip = skip || localStorage.getItem("teika-nocount") === "1"; } catch (e) {}
+  if (skip || /bot|crawl|spider|preview|headless/i.test(navigator.userAgent)) return;
+  const d = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, "");
+  const hit = k => fetch(V + k).catch(() => {});
+  hit("views-" + d);
+  let day = null, ever = null;
+  try { day = localStorage.getItem("teika-v-day"); ever = localStorage.getItem("teika-v-ever"); localStorage.setItem("teika-v-day", d); localStorage.setItem("teika-v-ever", "1"); } catch (e) {}
+  if (day === d) return;
+  hit("uniq-" + d);
+  if (!ever) hit("new-" + d);
+  let r = "";
+  try { r = new URL(document.referrer).hostname; } catch (e) {}
+  const src = q.get("ref") || (!r || r === location.hostname ? "direct" : /(^|\.)(x|twitter|t)\.co(m)?$/.test(r) ? "x" : /threads/.test(r) ? "threads" : /instagram/.test(r) ? "instagram" : /google/.test(r) ? "google" : /mail|outlook/.test(r) ? "mail" : "other");
+  hit("src-" + src.replace(/[^a-z0-9]/gi, "").slice(0, 16).toLowerCase() + "-" + d);
+})();
 const DEMO = q.has("demo");
 const yen = n => "¥" + n.toLocaleString("en-US");
 const pad = n => String(n).padStart(2, "0");
@@ -497,6 +516,7 @@ async function look(i, st) {
   const key = "look-" + String(i + 1).padStart(3, "0"), mine = lsGet(NS + key);
   let n = null;
   try { const r = await fetch(`${CNT}/${mine ? "get" : "hit"}/${NS}/${key}`); n = (await r.json()).value; } catch (e) {}
+  if (!mine && NS === "teika-yen-looks") { try { if (localStorage.getItem("teika-nocount") !== "1") fetch("https://abacus.jasoncameron.dev/hit/teika-yen-visits/looks-" + new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, "")).catch(() => {}); } catch (e) {} }
   if (focusI !== i) return;
   const el = document.getElementById("seen"); if (!el) return;
   if (typeof n !== "number" || n < 0) { el.firstElementChild.textContent = "—"; return; }
