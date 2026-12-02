@@ -96,6 +96,7 @@ main{position:relative;background:var(--bg);padding-top:64px}
 .rv{opacity:0;transform:translateY(22px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.1,1)}.rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}#intro .t3::after{animation:none}}
 :focus-visible{outline:2px solid #111;outline-offset:3px}
+#paidmsg{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;max-width:min(560px,calc(100vw - 32px));background:#111;color:#fff;padding:14px 18px;font-size:14px;line-height:1.6;border-radius:2px;box-shadow:0 6px 24px rgba(0,0,0,.3)}
 </style>
 </head>
 <body>
@@ -138,8 +139,9 @@ main{position:relative;background:var(--bg);padding-top:64px}
   <h2 class="rv">HOW TO PAY</h2>
   <div class="rv text">
     <p>Open any price on the wall and choose “Request this price”. You will get the terms and payment details by email. The price is then offered to you for 7 days. If it is not paid, it is gone.</p>
-    <p>Pay by bank transfer in yen, or by card through a Stripe payment link. You receive the printed work with a signed certificate. No discounts, instalments or holds.</p>
-    <p class="ja">壁の札を開いて「REQUEST THIS PRICE」からメールで申し込んでください。販売条件と支払先をメールでお送りし、その値段を7日間だけ提示します。払われなければ、その値段は消えます。お支払いは銀行振込か、カード（Stripe の支払いリンク）。作品の紙と署名した証明書をお送りします。値引き・分割・取り置きはしません。</p>
+    <p>On sale nights, the lowest open prices are on this page for a fixed time. Pay by card right here; no email is needed. A price not paid by the end is gone.</p>
+    <p>Pay by bank transfer in yen, or by card through Stripe. You receive the printed work with a signed certificate. No discounts, instalments or holds.</p>
+    <p class="ja">壁の札を開いて「REQUEST THIS PRICE」からメールで申し込んでください。販売条件と支払先をメールでお送りし、その値段を7日間だけ提示します。払われなければ、その値段は消えます。販売の夜には、残っている一番安い値段をこのページに決まった時間だけ並べます。そのあいだは、このページのボタンからカードで払えば買えます（メールは要りません）。時間内に払われなかった値段は消えます。お支払いは銀行振込か、カード（Stripe）。作品の紙と署名した証明書をお送りします。値引き・分割・取り置きはしません。</p>
   </div>
 
   <h2 class="rv">THE WORK</h2>
@@ -158,7 +160,7 @@ main{position:relative;background:var(--bg);padding-top:64px}
       <dt>連絡先</dt><dd><a href="mailto:teika.yen@gmail.com">teika.yen@gmail.com</a></dd>
       <dt>価格</dt><dd>各作品の題に書かれた金額（お支払いの総額・送料込み）</dd>
       <dt>代金以外の費用</dt><dd>銀行振込の振込手数料はお客様の負担です</dd>
-      <dt>支払方法・時期</dt><dd>銀行振込、またはクレジットカード（Stripe）。提示から7日以内</dd>
+      <dt>支払方法・時期</dt><dd>銀行振込、またはクレジットカード（Stripe）。メールでの提示は提示から7日以内、販売の夜はその時間内にこのページで</dd>
       <dt>引渡時期</dt><dd>入金の確認から14日以内に、作品の紙と証明書を発送します</dd>
       <dt>返品</dt><dd>作品の性質上お受けしません。輸送中の破損は交換します</dd>
     </dl>
@@ -175,7 +177,8 @@ const CONFIG = {
   contract: null,                   // ERC721 の契約アドレス
   holders: [],                      // 「まだ売れていない」とみなす持ち主（作家のウォレット等）
   offers: [
-    // { price: 1000000, tokenId: 1, start: "2026-12-05T22:00:00+09:00", end: "2026-12-07T22:00:00+09:00", url: "" },
+    // { price: 1000000, start: "2026-12-12T22:00:00+09:00", end: "2026-12-13T06:00:00+09:00", url: "https://buy.stripe.com/..." },
+    // 払われたら sold: true を足す（ページは支払い後の戻りでも「売れた」に変わる）
   ],
   pollSec: 30
 };
@@ -188,7 +191,26 @@ const pad = n => String(n).padStart(2, "0");
 const $ = id => document.getElementById(id);
 const hms = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return pad(Math.floor(s / 3600)) + ":" + pad(Math.floor(s % 3600 / 60)) + ":" + pad(s % 60); };
 
-let offers = CONFIG.offers.map(o => ({...o, startMs: Date.parse(o.start), endMs: Date.parse(o.end), sold: false}));
+let offers = CONFIG.offers.map(o => ({...o, startMs: Date.parse(o.start), endMs: Date.parse(o.end), sold: !!o.sold}));
+/* カードの支払い（Stripe の支払いリンク）の後、?paid=001&s={CHECKOUT_SESSION_ID} で戻る → その値段を「売れた」にする */
+const SOLD_API = "https://abacus.jasoncameron.dev", SOLD_NS = location.hostname === "teika-yen.github.io" ? "teika-yen-sold" : "teika-yen-sold-dev";
+const soldKey = p => "sold-" + String(CONFIG.list.indexOf(p) + 1).padStart(3, "0");
+async function readSold() {
+  const now = Date.now(), ts = offers.filter(o => !o.sold && now >= o.startMs - 6e5 && now < o.endMs + 864e5);
+  await Promise.all(ts.map(async o => { try { const r = await fetch(`${SOLD_API}/get/${SOLD_NS}/${soldKey(o.price)}`); if (r.ok && (await r.json()).value > 0) o.sold = true; } catch (e) {} }));
+}
+(async () => {
+  const n = Number(q.get("paid")), sid = q.get("s") || "";
+  if (!n || !/^cs_(live|test)_/.test(sid) || !CONFIG.list[n - 1]) return;
+  const k = "teika-paid-" + sid;
+  let seen = null; try { seen = localStorage.getItem(k); } catch (e) {}
+  if (!seen) { try { await fetch(`${SOLD_API}/hit/${SOLD_NS}/${soldKey(CONFIG.list[n - 1])}`); localStorage.setItem(k, "1"); } catch (e) {} }
+  const o = offers.find(o => o.price === CONFIG.list[n - 1]); if (o) o.sold = true;
+  history.replaceState(null, "", location.pathname);
+  const d = document.createElement("div"); d.id = "paidmsg"; d.setAttribute("role", "status");
+  d.innerHTML = `《${yen(CONFIG.list[n - 1])}》は、あなたが払いました。この値段は二度と払われません。<br>You paid ${yen(CONFIG.list[n - 1])}. No one else ever will. The receipt is in your email; the work ships within 14 days.`;
+  document.body.appendChild(d); setTimeout(() => d.remove(), 20000);
+})();
 let clockNow = () => Date.now();
 
 /* デモ：1回目（10点・48時間）を96秒に縮める。?demo&sold=4&order=asc|rand */
@@ -249,6 +271,7 @@ function render() {
   const nSold = st.filter(x => x === "sold").length;
   const nGone = st.filter(x => x === "gone").length;
   const nLeft = st.filter(x => x === "open" || x === "live").length;
+  const cap = CONFIG.list.reduce((a, p, i) => a + (st[i] === "gone" ? 0 : p), 0);
 
   const cur = live.length ? live[0] : CONFIG.list.find((_, i) => st[i] === "open");
   $("head").textContent = nLeft;
@@ -277,12 +300,13 @@ function render() {
   }).join("");
 
   window.__st = st;
-  $("count").innerHTML = `<span>残り ${nLeft} / ${CONFIG.list.length}</span><span>売れた ${nSold}</span><span>消えた ${nGone}</span><span>${CONFIG.list.length}の値段・${yen(Math.min(...CONFIG.list))}から</span>`;
+  $("count").innerHTML = `<span>残り ${nLeft} / ${CONFIG.list.length}</span><span>売れた ${nSold}</span><span>消えた ${nGone}</span><span>${CONFIG.list.length}の値段・${yen(Math.min(...CONFIG.list))}から</span><span>生涯の上限 ${yen(cap)}</span>`;
 }
 
 $("proof").innerHTML = "<a href=prices.txt style=color:inherit>list</a> sha-256 " + CONFIG.listSha256 + (CONFIG.signatureUrl ? ` · <a href="${CONFIG.signatureUrl}" style="color:inherit">signature</a>` : "");
 render();
 setInterval(render, 250);
+if (!DEMO && offers.length) { readSold().then(render); setInterval(readSold, 20000); }
 if (!DEMO && CONFIG.contract) { readChain().then(render); setInterval(readChain, CONFIG.pollSec * 1000); }
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -445,7 +469,7 @@ function openCard(i) {
   document.querySelectorAll(".cv").forEach(e => e.textContent = yenS(p));
   document.getElementById("cpp").className = "pp " + st;
   document.getElementById("clab").innerHTML = `<div>定価 Teika</div><div class="p">《¥${yenS(p)}》</div><div>2026 · ${i + 1} / ${N}</div><div>${st === "sold" ? '<span class="dot"></span>' : ""}${ST_JA[st]} ${ST_EN[st]}</div>` +
-    (st === "live" && o && o.url ? `<a class="b" href="${o.url}" rel="noopener">BUY AT ¥${yenS(p)}</a>` : "") +
+    (st === "live" && o && o.url ? `<a class="b" href="${o.url}" rel="noopener">BUY AT ¥${yenS(p)}</a><div class="rq">カードで払うと、ここで買えます。時間内に払われなければ、この値段は消えます。</div>` : "") +
     (st === "open" ? `<a class="b" href="${reqMail(p)}">REQUEST THIS PRICE</a><div class="rq">申し込むと、この値段を7日間だけ提示します。払われなければ、この値段は消えます。</div>` : "") +
     (st === "gone" ? "" : `<div class="seen" id="seen">見た人 <b>…</b> ／ 払った人 <b>${st === "sold" ? 1 : 0}</b></div><div class="pr" id="lproof" hidden><button type="button" id="pget">見た証明書を受け取る</button><a id="px" target="_blank" rel="noopener">Xに書く</a></div>`);
   if (st !== "gone") look(i, st);
