@@ -179,6 +179,17 @@ const CONFIG = {
   offers: [
     // { price: 1000000, start: "2026-12-12T22:00:00+09:00", end: "2026-12-13T06:00:00+09:00", url: "https://buy.stripe.com/..." },
     // 払われたら sold: true を足す（ページは支払い後の戻りでも「売れた」に変わる）
+    /* 《消える夜》1回目 2026-12-12 22:00〜12-13 06:00 JST（12/2 本人決定） */
+    { price: 1000000, start: "2026-12-12T22:00:00+09:00", end: "2026-12-13T06:00:00+09:00", url: "https://buy.stripe.com/7sY3cv50NaeJ09Ec0c4Ja0k" },
+    { price: 1100000, start: "2026-12-12T22:00:00+09:00", end: "2026-12-13T06:00:00+09:00", url: "https://buy.stripe.com/9B600j9h3euZe0uggs4Ja0l" },
+    { price: 1200000, start: "2026-12-12T22:00:00+09:00", end: "2026-12-13T06:00:00+09:00", url: "https://buy.stripe.com/3cI14nbpb9aFf4y1ly4Ja0m" },
+    { price: 1300000, start: "2026-12-12T22:00:00+09:00", end: "2026-12-13T06:00:00+09:00", url: "https://buy.stripe.com/00w4gz78VbiN09EaW84Ja0n" },
+    { price: 1400000, start: "2026-12-12T22:00:00+09:00", end: "2026-12-13T06:00:00+09:00", url: "https://buy.stripe.com/cNidR93WJaeJ8Ga6FS4Ja0o" },
+    { price: 1500000, start: "2026-12-12T22:00:00+09:00", end: "2026-12-13T06:00:00+09:00", url: "https://buy.stripe.com/6oU8wP0KxbiN1dIc0c4Ja0p" },
+    { price: 1600000, start: "2026-12-12T22:00:00+09:00", end: "2026-12-13T06:00:00+09:00", url: "https://buy.stripe.com/28E7sL9h372xcWqfco4Ja0q" },
+    { price: 1700000, start: "2026-12-12T22:00:00+09:00", end: "2026-12-13T06:00:00+09:00", url: "https://buy.stripe.com/eVq3cvbpb2Mh9Ked4g4Ja0r" },
+    { price: 1800000, start: "2026-12-12T22:00:00+09:00", end: "2026-12-13T06:00:00+09:00", url: "https://buy.stripe.com/fZu28r3WJ5Yt2hMd4g4Ja0s" },
+    { price: 1900000, start: "2026-12-12T22:00:00+09:00", end: "2026-12-13T06:00:00+09:00", url: "https://buy.stripe.com/7sY7sLbpbeuZ1dI1ly4Ja0t" },
   ],
   pollSec: 30
 };
@@ -470,7 +481,8 @@ function openCard(i) {
   document.getElementById("cpp").className = "pp " + st;
   document.getElementById("clab").innerHTML = `<div>定価 Teika</div><div class="p">《¥${yenS(p)}》</div><div>2026 · ${i + 1} / ${N}</div><div>${st === "sold" ? '<span class="dot"></span>' : ""}${ST_JA[st]} ${ST_EN[st]}</div>` +
     (st === "live" && o && o.url ? `<a class="b" href="${o.url}" rel="noopener">BUY AT ¥${yenS(p)}</a><div class="rq">カードで払うと、ここで買えます。時間内に払われなければ、この値段は消えます。</div>` : "") +
-    (st === "open" ? `<a class="b" href="${reqMail(p)}">REQUEST THIS PRICE</a><div class="rq">申し込むと、この値段を7日間だけ提示します。払われなければ、この値段は消えます。</div>` : "") +
+    (st === "open" && o ? `<div class="rq">${new Date(o.startMs).toLocaleString("ja-JP", {timeZone: "Asia/Tokyo", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit"})}〜${new Date(o.endMs).toLocaleString("ja-JP", {timeZone: "Asia/Tokyo", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit"})}（日本時間）だけ、このページでカードで買えます。時間内に払われなければ、この値段は消えます。</div>` : "") +
+    (st === "open" && !o ? `<a class="b" href="${reqMail(p)}">REQUEST THIS PRICE</a><div class="rq">申し込むと、この値段を7日間だけ提示します。払われなければ、この値段は消えます。</div>` : "") +
     (st === "gone" ? "" : `<div class="seen" id="seen">見た人 <b>…</b> ／ 払った人 <b>${st === "sold" ? 1 : 0}</b></div><div class="pr" id="lproof" hidden><button type="button" id="pget">見た証明書を受け取る</button><a id="px" target="_blank" rel="noopener">Xに書く</a></div>`);
   if (st !== "gone") look(i, st);
   card.classList.add("open"); card.setAttribute("aria-hidden", "false"); document.getElementById("cx").focus({preventScroll: true});
