@@ -27,6 +27,7 @@ main{max-width:760px;margin:0 auto;padding:0 16px 56px}
 .small{font-size:12px;letter-spacing:.12em;color:var(--sub);margin-top:4px}
 #btn{display:block;margin-top:20px;text-align:center;padding:16px;font:14px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.16em;text-decoration:none;background:var(--fg);color:#fff}
 #btn.off{background:transparent;color:var(--sub);border:1px solid var(--line)}
+#bank{margin-top:12px;font-size:12px;line-height:1.7;color:var(--sub);text-align:center}#bank a{color:var(--fg)}
 #sub{margin-top:10px;font-size:14px;color:var(--sub);text-align:center;font-variant-numeric:tabular-nums;min-height:1.4em}
 h2{margin-top:56px;font-size:12px;letter-spacing:.16em;color:var(--sub);font-weight:400}
 .expect{margin-top:12px;font-size:18px;line-height:1.7}
@@ -127,6 +128,7 @@ main{position:relative;background:var(--bg);padding-top:64px}
   </div>
   <a id="btn" class="off">OPENS SOON</a>
   <div id="sub"></div>
+  <div id="bank"></div>
 
   <h2 class="rv">WHAT TO EXPECT</h2>
   <p class="rv expect">Every purchase is the only time that price will ever be paid.</p>
@@ -294,6 +296,7 @@ function state(now) {
   });
 }
 
+function bankMail(p) { return `mailto:teika.yen@gmail.com?subject=${encodeURIComponent(`《¥${p.toLocaleString("en-US")}》を銀行振込で買います / Bank transfer`)}&body=${encodeURIComponent(`《¥${p.toLocaleString("en-US")}》を銀行振込で買います。\nI would like to pay ¥${p.toLocaleString("en-US")} by bank transfer.\n\nお名前 / Name:\n送り先 / Shipping address:\n電話 / Phone:\n`)}`; }
 function render() {
   const now = clockNow();
   const st = state(now);
@@ -315,8 +318,11 @@ function render() {
     if (o.url) { btn.className = ""; btn.href = o.url; btn.rel = "noopener"; btn.textContent = "BUY AT " + yen(live[0]); }
     else { btn.className = "off"; btn.removeAttribute("href"); btn.textContent = "ON SALE NOW"; }
     $("sub").textContent = "This price is gone in " + hms(o.endMs - now);
+    const bk = `<a href="${bankMail(live[0])}">銀行振込で買う / Pay by bank transfer</a><br>カードの利用枠が足りない方は、終了時刻までにメールで申し込めば、振込先を記した請求書をお送りします。3日以内の入金で、その値段はあなたのものです。`;
+    if ($("bank").innerHTML !== bk) $("bank").innerHTML = bk;
   } else {
     const next = offers.filter(o => !o.sold && now < o.startMs).sort((a, b) => a.startMs - b.startMs)[0];
+    $("bank").innerHTML = "";
     btn.className = "off"; btn.removeAttribute("href");
     btn.textContent = nLeft ? "OPENS SOON" : "NO LONGER SELLING";
     $("sub").textContent = next ? "Next offer in " + hms(next.startMs - now) : "";
