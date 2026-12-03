@@ -1,0 +1,46 @@
+# 《消える夜》1回目：Stripe の支払いリンク10本を時刻どおりに開け閉めする
+# 開く：2026-12-12 21:40 JST 以降　閉じる：2026-12-13 06:00 JST 以降
+# 何度動いても同じ結果になる（時刻を見て、あるべき状態にそろえるだけ）
+name: night
+on:
+  schedule:
+    - cron: "*/5 12-20 12 12 *"     # 12/12 21:00〜05:55 JST（UTC 12:00〜20:55）
+    - cron: "*/5 21-22 12 12 *"     # 12/13 06:00〜07:55 JST（閉じる側の念押し）
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check（読むだけ）/ auto"
+        default: check
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: sync payment links
+        env:
+          SK: ${{ secrets.STRIPE_KEY }}
+          MODE: ${{ github.event.inputs.mode || 'auto' }}
+        run: |
+          set -eu
+          LINKS="plink_1Ui388GSXVXTtfWnLBYNE9L5 plink_1Ui38YGSXVXTtfWnr09T0UGK plink_1Ui38mGSXVXTtfWny6v2GWv9 plink_1Ui38sGSXVXTtfWnhRmsztsl plink_1Ui38yGSXVXTtfWnBAUTfPcr plink_1Ui393GSXVXTtfWnr1DzozbD plink_1Ui39MGSXVXTtfWnp16oNkU0 plink_1Ui39XGSXVXTtfWnPxLyK6aL plink_1Ui39hGSXVXTtfWnogkNj9QZ plink_1Ui39rGSXVXTtfWnsZq4oUGL"
+          now=$(date -u +%s)
+          OPEN=$(date -u -d "2026-12-12T12:40:00Z" +%s)
+          CLOSE=$(date -u -d "2026-12-12T21:00:00Z" +%s)
+          if [ "$MODE" = "check" ]; then want=check
+          elif [ "$now" -ge "$CLOSE" ]; then want=close
+          elif [ "$now" -ge "$OPEN" ]; then want=open
+          else want=none; fi
+          echo "now=$(date -u) want=$want"
+          for L in $LINKS; do
+            j=$(curl -sf -u "$SK:" "https://api.stripe.com/v1/payment_links/$L")
+            act=$(echo "$j" | jq -r .active)
+            cnt=$(echo "$j" | jq -r .restrictions.completed_sessions.count)
+            hold=$(echo "$j" | jq -r '.metadata.hold // ""')
+            echo "$L active=$act sold=$cnt hold=$hold"
+            if [ "$want" = open ] && [ "$act" = false ] && [ "$cnt" = 0 ] && [ -z "$hold" ]; then
+              curl -sf -u "$SK:" "https://api.stripe.com/v1/payment_links/$L" -d active=true >/dev/null && echo "  -> opened"
+            fi
+            if [ "$want" = close ] && [ "$act" = true ]; then
+              curl -sf -u "$SK:" "https://api.stripe.com/v1/payment_links/$L" -d active=false \
+                --data-urlencode "inactive_message=この値段は、もうありません。This price is gone." >/dev/null && echo "  -> closed"
+            fi
+          done
