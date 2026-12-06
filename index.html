@@ -222,7 +222,7 @@ const q = new URLSearchParams(location.search);
   if (!ever) hit("new-" + d);
   let r = "";
   try { r = new URL(document.referrer).hostname; } catch (e) {}
-  const src = q.get("ref") || (!r || r === location.hostname ? "direct" : /(^|\.)(x|twitter|t)\.co(m)?$/.test(r) ? "x" : /threads/.test(r) ? "threads" : /instagram/.test(r) ? "instagram" : /google/.test(r) ? "google" : /mail|outlook/.test(r) ? "mail" : "other");
+  const src = q.get("ref") || (!r || r === location.hostname ? "direct" : /(^|\.)(x|twitter|t)\.co(m)?$/.test(r) ? "x" : /threads/.test(r) ? "threads" : /instagram/.test(r) ? "instagram" : /bsky/.test(r) ? "bsky" : /mastodon|mstdn/.test(r) ? "mstdn" : /tumblr/.test(r) ? "tumblr" : /are\.na/.test(r) ? "arena" : /ycombinator/.test(r) ? "hn" : /reddit/.test(r) ? "reddit" : /google/.test(r) ? "google" : /mail|outlook/.test(r) ? "mail" : "other");
   hit("src-" + src.replace(/[^a-z0-9]/gi, "").slice(0, 16).toLowerCase() + "-" + d);
 })();
 const DEMO = q.has("demo");

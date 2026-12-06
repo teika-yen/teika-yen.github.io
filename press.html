@@ -290,6 +290,10 @@ footer{padding-block:28px 56px;border-top:1px solid var(--line);display:flex;jus
   const d = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, "");
   try { if (localStorage.getItem("teika-p-day") === d) return; localStorage.setItem("teika-p-day", d); } catch (e) {}
   fetch("https://abacus.jasoncameron.dev/hit/teika-yen-visits/press-" + d).catch(() => {});
+  /* 来た元（?ref=、無ければ参照元のドメイン）も日別に数える */
+  let r = ""; try { r = new URL(document.referrer).hostname; } catch (e) {}
+  const src = q.get("ref") || (!r || r === location.hostname ? "direct" : /(^|\.)(x|twitter|t)\.co(m)?$/.test(r) ? "x" : /threads/.test(r) ? "threads" : /instagram/.test(r) ? "instagram" : /bsky/.test(r) ? "bsky" : /mastodon|mstdn/.test(r) ? "mstdn" : /tumblr/.test(r) ? "tumblr" : /are\.na/.test(r) ? "arena" : /ycombinator/.test(r) ? "hn" : /reddit/.test(r) ? "reddit" : /google/.test(r) ? "google" : /mail|outlook/.test(r) ? "mail" : "other");
+  fetch("https://abacus.jasoncameron.dev/hit/teika-yen-visits/psrc-" + src.replace(/[^a-z0-9]/gi, "").slice(0, 16).toLowerCase() + "-" + d).catch(() => {});
 })();
 </script>
 </body>
