@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /sign.html
+Sitemap: https://teika-yen.github.io/sitemap.xml
