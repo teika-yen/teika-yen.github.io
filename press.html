@@ -287,7 +287,7 @@ footer{padding-block:28px 56px;border-top:1px solid var(--line);display:flex;jus
   const q = new URLSearchParams(location.search);
   let skip = location.hostname !== "teika-yen.github.io";
   try { if (q.has("nocount")) localStorage.setItem("teika-nocount", "1"); skip = skip || localStorage.getItem("teika-nocount") === "1"; } catch (e) {}
-  if (skip || /bot|crawl|spider|preview|headless/i.test(navigator.userAgent)) return;
+  if (skip || /bot|crawl|spider|preview|headless|inspectiontool|lighthouse|googleother|pagespeed/i.test(navigator.userAgent)) return;
   const d = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, "");
   try { if (localStorage.getItem("teika-p-day") === d) return; localStorage.setItem("teika-p-day", d); } catch (e) {}
   fetch("https://abacus.jasoncameron.dev/hit/teika-yen-visits/press-" + d).catch(() => {});

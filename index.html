@@ -224,7 +224,7 @@ const q = new URLSearchParams(location.search);
   const ok = location.hostname === "teika-yen.github.io", V = "https://abacus.jasoncameron.dev/hit/teika-yen-visits/";
   let skip = !ok;
   try { if (q.has("nocount")) localStorage.setItem("teika-nocount", "1"); skip = skip || localStorage.getItem("teika-nocount") === "1"; } catch (e) {}
-  if (skip || /bot|crawl|spider|preview|headless/i.test(navigator.userAgent)) return;
+  if (skip || /bot|crawl|spider|preview|headless|inspectiontool|lighthouse|googleother|pagespeed/i.test(navigator.userAgent)) return;
   const d = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, "");
   const hit = k => fetch(V + k).catch(() => {});
   hit("views-" + d);
