@@ -228,6 +228,9 @@ const q = new URLSearchParams(location.search);
   const d = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, "");
   const hit = k => fetch(V + k).catch(() => {});
   hit("views-" + d);
+  /* 人の操作（スクロール・クリック・キー・タップ）が1回でもあったブラウザを数える。機械の表示と見分けるため（12/19〜） */
+  let acted = false; const act = () => { if (acted) return; acted = true; try { if (localStorage.getItem("teika-a-day") === d) return; localStorage.setItem("teika-a-day", d); } catch (e) {} hit("act-" + d); };
+  ["scroll", "pointerdown", "keydown", "touchstart", "wheel"].forEach(ev => addEventListener(ev, act, {once: true, passive: true}));
   let day = null, ever = null;
   try { day = localStorage.getItem("teika-v-day"); ever = localStorage.getItem("teika-v-ever"); localStorage.setItem("teika-v-day", d); localStorage.setItem("teika-v-ever", "1"); } catch (e) {}
   if (day === d) return;
