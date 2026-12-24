@@ -1,0 +1,67 @@
+# Teika 定価 — Usable Prices《使える値段》
+
+> An anonymous artist has signed the one hundred prices they will ever ask, ¥1,000,000 to ¥10,900,000. Each can be paid once. A price offered and not paid is gone. 90 are left, from ¥2,000,000.
+
+- [The wall and how to buy](https://teika-yen.github.io/)
+- [日本語](https://teika-yen.github.io/ja/)
+- [Current state of every price, JSON](https://teika-yen.github.io/prices.json)
+- [Verify the signature](https://teika-yen.github.io/verify.html)
+- [Press](https://teika-yen.github.io/press.html)
+
+## Questions
+
+**What do I receive?** The printed work, 297 × 420 mm, inkjet on paper, one of one, and a certificate signed by the artist. The price you paid is its title.
+
+**What does the paper say?** In Japanese: “This paper is ¥2,000,000. The reason is that it is ¥2,000,000.” Yours carries the price you chose.
+
+**Is a sheet of paper worth that?** The sheet gives its only reason: it is the price. What you own is the one time that price is ever paid.
+
+**Can I choose any price?** Yes. Any price still open, in any order. It does not have to be the lowest.
+
+**Can I pay less, in parts, or later?** No. No discounts, no instalments, no holds. The price is the work.
+
+**Does writing to you commit me?** No. The 7 days start when we send you the terms, and nothing is charged until you pay.
+
+**What happens if I do not pay in 7 days?** You owe nothing. The price is gone, for you and for everyone.
+
+**What if two people want the same price?** The first request to arrive gets it.
+
+**How do I pay?** By card through Stripe, or by bank transfer in yen. You choose when you write.
+
+**What currency is it?** Yen. The dollar, euro and pound figures here are for reference; your card issuer sets its own rate.
+
+**My card limit is too low.** Ask your issuer to raise it for the purchase, or choose bank transfer.
+
+**Do you see my card number?** No. Payment happens on Stripe’s page.
+
+**Who takes the payment?** A company in Japan that sells Teika’s work. Its name is on the payment page, and it will identify itself in full if you ask.
+
+**Do I get a receipt?** Yes, by email when you pay.
+
+**When does it arrive?** It is sent within 14 days of payment. Delivery time depends on where you live.
+
+**Do you ship outside Japan?** Yes. Shipping is included in the price. Import duty or tax in your country, if any, is yours to pay.
+
+**Is it framed?** No. It is A3, so a standard A3 frame fits.
+
+**What if it is damaged on the way?** It is replaced.
+
+**Can I return it?** No. A price that has been paid cannot be unpaid.
+
+**Can I sell it later?** Yes, but not for less than its title. The buyer’s name, the date and the price go on the back of the certificate.
+
+**Is it an investment?** No. Nothing here promises that it can be resold.
+
+**What if the paper is lost?** The certificate and the record of the sale keep the work.
+
+**Will my name be published?** No. It is written on your certificate and nowhere on this site.
+
+**Can it be a gift?** Yes. Tell us the name to write on the certificate.
+
+**Can the list change?** No. It was signed and published in October 2026. You can check the signature yourself on the verify page.
+
+**Has anyone paid yet?** Not yet. None of the hundred has been paid.
+
+**Who is Teika?** An anonymous artist working in Japan. The name means “list price”.
+
+**When is the next sale night?** It is not set. Write and you will get one email when it is.

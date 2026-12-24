@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verify the list — Usable Prices, Teika 定価</title>
+<meta name="description" content="Check in your own browser that the list of one hundred prices is the one the artist signed in October 2026.">
+<link rel="canonical" href="https://teika-yen.github.io/verify.html">
+<meta name="theme-color" content="#efede8"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Teika"><meta property="og:title" content="Verify the list — Usable Prices, Teika 定価"><meta property="og:description" content="Check in your own browser that the list of one hundred prices is the one the artist signed in October 2026."><meta property="og:url" content="https://teika-yen.github.io/verify.html">
+<meta property="og:image" content="https://teika-yen.github.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Usable Prices"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body class="pp1">
+<header class="hd"><a href="/">定価 Teika · <span class="en" lang="en">Usable Prices</span><span class="ja" lang="ja">使える値段</span></a><button type="button" class="lang"></button></header><main class="doc"><h1><span class="en" lang="en">Verify the list</span><span class="ja" lang="ja">一覧を検証する</span></h1>
+<p><span class="en" lang="en">The list of one hundred prices was signed in October 2026. If a price had been changed since, the first check below would fail. If the statement had been changed, the second would. They run in your browser, on the files published here.</span><span class="ja" lang="ja">100個の値段の一覧は、2026年10月に署名しました。あとで値段を1つでも変えていれば1つ目の確認が、声明を変えていれば2つ目の確認が失敗します。確認は、公開しているファイルを使って、あなたのブラウザの中で行います。</span></p>
+<p><button type="button" class="cta" id="go"><span class="en" lang="en">Check it now</span><span class="ja" lang="ja">確かめる</span></button></p><pre id="out" role="status" hidden></pre>
+<p><span class="en" lang="en">To check by hand, use these files with any Ethereum signature tool.</span><span class="ja" lang="ja">手で確かめる場合は、次のファイルを Ethereum の署名検証の道具に入れてください。</span><br><a href="/statement.txt">statement.txt</a> · <a href="/signature.txt">signature.txt</a> · <a href="/prices.txt">prices.txt</a></p>
+<p><a href="/p/2000000.html"><span class="en" lang="en">See the lowest price left, ¥2,000,000</span><span class="ja" lang="ja">残っている一番安い値段 ¥2,000,000 を見る</span></a></p></main><footer class="ft"><a href="/#info"><span class="en" lang="en">How it works</span><span class="ja" lang="ja">買い方</span></a><a href="/#faq"><span class="en" lang="en">Questions</span><span class="ja" lang="ja">質問</span></a><a href="/verify.html"><span class="en" lang="en">Verify the list</span><span class="ja" lang="ja">一覧を検証する</span></a><a href="/press.html"><span class="en" lang="en">Press</span><span class="ja" lang="ja">報道資料</span></a><a href="/#legal"><span class="en" lang="en">Legal notice</span><span class="ja" lang="ja">特定商取引法に基づく表示</span></a></footer>
+<script src="/site.js"></script>
+<script>
+document.getElementById("go").onclick = async () => {
+  const out = document.getElementById("out"), L = Teika.L, W = "0x5b799eAA497fbB772E1b20DdCdb58351782CC0DC"; out.hidden = false; out.textContent = L("Checking…", "確認中…");
+  try {
+    if (!window.ethers) await new Promise((ok, ng) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"; s.integrity = "sha384-Htz1SE4Sl5aitpvFgr2j0sfsGUIuSXI6t8hEyrlQ93zflEF3a29bH2AvkUROUw7J"; s.crossOrigin = "anonymous"; s.onload = ok; s.onerror = () => ng(new Error("ethers.js")); document.head.appendChild(s); });
+    const [list, text, sig] = await Promise.all(["/prices.txt", "/statement.txt", "/signature.txt"].map(async u => { const r = await fetch(u, {cache: "no-store"}); if (!r.ok) throw new Error(u); return new Uint8Array(await r.arrayBuffer()); }));
+    const hash = [...new Uint8Array(await crypto.subtle.digest("SHA-256", list))].map(b => b.toString(16).padStart(2, "0")).join(""), msg = new TextDecoder().decode(text), sg = new TextDecoder().decode(sig).match(/Signature: (0x[0-9a-f]+)/i)[1];
+    const inText = msg.includes(hash), who = [msg, msg.replace(/\n$/, "")].map(m => ethers.utils.verifyMessage(m, sg)), same = who.includes(W);
+    out.textContent = (inText ? "✓ " : "✗ ") + L("The list matches the statement", "一覧は声明と一致") + "\n  SHA-256 " + hash + "\n\n" + (same ? "✓ " : "✗ ") + L("The statement was signed by the artist’s wallet", "声明は作家のウォレットで署名されている") + "\n  " + (same ? W : who[0]);
+    Teika.count("verify", true);
+  } catch (e) { out.textContent = L("The check could not run: ", "確認できませんでした：") + e.message + L(". The three files below can be checked by hand.", "。下の3つのファイルで、手で確かめられます。"); }
+};
+</script></body></html>

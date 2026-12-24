@@ -1,0 +1,610 @@
+{
+"artist": "Teika",
+"work": "Usable Prices",
+"currency": "JPY",
+"updated": "2026-12-24",
+"remaining": 90,
+"lifetime_ceiling": 580500000,
+"prices": [
+{
+"n": 1,
+"price": 1000000,
+"state": "gone",
+"url": "https://teika-yen.github.io/p/1000000.html"
+},
+{
+"n": 2,
+"price": 1100000,
+"state": "gone",
+"url": "https://teika-yen.github.io/p/1100000.html"
+},
+{
+"n": 3,
+"price": 1200000,
+"state": "gone",
+"url": "https://teika-yen.github.io/p/1200000.html"
+},
+{
+"n": 4,
+"price": 1300000,
+"state": "gone",
+"url": "https://teika-yen.github.io/p/1300000.html"
+},
+{
+"n": 5,
+"price": 1400000,
+"state": "gone",
+"url": "https://teika-yen.github.io/p/1400000.html"
+},
+{
+"n": 6,
+"price": 1500000,
+"state": "gone",
+"url": "https://teika-yen.github.io/p/1500000.html"
+},
+{
+"n": 7,
+"price": 1600000,
+"state": "gone",
+"url": "https://teika-yen.github.io/p/1600000.html"
+},
+{
+"n": 8,
+"price": 1700000,
+"state": "gone",
+"url": "https://teika-yen.github.io/p/1700000.html"
+},
+{
+"n": 9,
+"price": 1800000,
+"state": "gone",
+"url": "https://teika-yen.github.io/p/1800000.html"
+},
+{
+"n": 10,
+"price": 1900000,
+"state": "gone",
+"url": "https://teika-yen.github.io/p/1900000.html"
+},
+{
+"n": 11,
+"price": 2000000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/2000000.html"
+},
+{
+"n": 12,
+"price": 2100000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/2100000.html"
+},
+{
+"n": 13,
+"price": 2200000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/2200000.html"
+},
+{
+"n": 14,
+"price": 2300000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/2300000.html"
+},
+{
+"n": 15,
+"price": 2400000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/2400000.html"
+},
+{
+"n": 16,
+"price": 2500000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/2500000.html"
+},
+{
+"n": 17,
+"price": 2600000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/2600000.html"
+},
+{
+"n": 18,
+"price": 2700000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/2700000.html"
+},
+{
+"n": 19,
+"price": 2800000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/2800000.html"
+},
+{
+"n": 20,
+"price": 2900000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/2900000.html"
+},
+{
+"n": 21,
+"price": 3000000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/3000000.html"
+},
+{
+"n": 22,
+"price": 3100000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/3100000.html"
+},
+{
+"n": 23,
+"price": 3200000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/3200000.html"
+},
+{
+"n": 24,
+"price": 3300000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/3300000.html"
+},
+{
+"n": 25,
+"price": 3400000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/3400000.html"
+},
+{
+"n": 26,
+"price": 3500000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/3500000.html"
+},
+{
+"n": 27,
+"price": 3600000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/3600000.html"
+},
+{
+"n": 28,
+"price": 3700000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/3700000.html"
+},
+{
+"n": 29,
+"price": 3800000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/3800000.html"
+},
+{
+"n": 30,
+"price": 3900000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/3900000.html"
+},
+{
+"n": 31,
+"price": 4000000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/4000000.html"
+},
+{
+"n": 32,
+"price": 4100000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/4100000.html"
+},
+{
+"n": 33,
+"price": 4200000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/4200000.html"
+},
+{
+"n": 34,
+"price": 4300000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/4300000.html"
+},
+{
+"n": 35,
+"price": 4400000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/4400000.html"
+},
+{
+"n": 36,
+"price": 4500000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/4500000.html"
+},
+{
+"n": 37,
+"price": 4600000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/4600000.html"
+},
+{
+"n": 38,
+"price": 4700000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/4700000.html"
+},
+{
+"n": 39,
+"price": 4800000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/4800000.html"
+},
+{
+"n": 40,
+"price": 4900000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/4900000.html"
+},
+{
+"n": 41,
+"price": 5000000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/5000000.html"
+},
+{
+"n": 42,
+"price": 5100000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/5100000.html"
+},
+{
+"n": 43,
+"price": 5200000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/5200000.html"
+},
+{
+"n": 44,
+"price": 5300000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/5300000.html"
+},
+{
+"n": 45,
+"price": 5400000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/5400000.html"
+},
+{
+"n": 46,
+"price": 5500000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/5500000.html"
+},
+{
+"n": 47,
+"price": 5600000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/5600000.html"
+},
+{
+"n": 48,
+"price": 5700000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/5700000.html"
+},
+{
+"n": 49,
+"price": 5800000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/5800000.html"
+},
+{
+"n": 50,
+"price": 5900000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/5900000.html"
+},
+{
+"n": 51,
+"price": 6000000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/6000000.html"
+},
+{
+"n": 52,
+"price": 6100000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/6100000.html"
+},
+{
+"n": 53,
+"price": 6200000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/6200000.html"
+},
+{
+"n": 54,
+"price": 6300000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/6300000.html"
+},
+{
+"n": 55,
+"price": 6400000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/6400000.html"
+},
+{
+"n": 56,
+"price": 6500000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/6500000.html"
+},
+{
+"n": 57,
+"price": 6600000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/6600000.html"
+},
+{
+"n": 58,
+"price": 6700000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/6700000.html"
+},
+{
+"n": 59,
+"price": 6800000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/6800000.html"
+},
+{
+"n": 60,
+"price": 6900000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/6900000.html"
+},
+{
+"n": 61,
+"price": 7000000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/7000000.html"
+},
+{
+"n": 62,
+"price": 7100000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/7100000.html"
+},
+{
+"n": 63,
+"price": 7200000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/7200000.html"
+},
+{
+"n": 64,
+"price": 7300000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/7300000.html"
+},
+{
+"n": 65,
+"price": 7400000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/7400000.html"
+},
+{
+"n": 66,
+"price": 7500000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/7500000.html"
+},
+{
+"n": 67,
+"price": 7600000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/7600000.html"
+},
+{
+"n": 68,
+"price": 7700000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/7700000.html"
+},
+{
+"n": 69,
+"price": 7800000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/7800000.html"
+},
+{
+"n": 70,
+"price": 7900000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/7900000.html"
+},
+{
+"n": 71,
+"price": 8000000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/8000000.html"
+},
+{
+"n": 72,
+"price": 8100000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/8100000.html"
+},
+{
+"n": 73,
+"price": 8200000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/8200000.html"
+},
+{
+"n": 74,
+"price": 8300000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/8300000.html"
+},
+{
+"n": 75,
+"price": 8400000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/8400000.html"
+},
+{
+"n": 76,
+"price": 8500000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/8500000.html"
+},
+{
+"n": 77,
+"price": 8600000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/8600000.html"
+},
+{
+"n": 78,
+"price": 8700000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/8700000.html"
+},
+{
+"n": 79,
+"price": 8800000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/8800000.html"
+},
+{
+"n": 80,
+"price": 8900000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/8900000.html"
+},
+{
+"n": 81,
+"price": 9000000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/9000000.html"
+},
+{
+"n": 82,
+"price": 9100000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/9100000.html"
+},
+{
+"n": 83,
+"price": 9200000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/9200000.html"
+},
+{
+"n": 84,
+"price": 9300000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/9300000.html"
+},
+{
+"n": 85,
+"price": 9400000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/9400000.html"
+},
+{
+"n": 86,
+"price": 9500000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/9500000.html"
+},
+{
+"n": 87,
+"price": 9600000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/9600000.html"
+},
+{
+"n": 88,
+"price": 9700000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/9700000.html"
+},
+{
+"n": 89,
+"price": 9800000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/9800000.html"
+},
+{
+"n": 90,
+"price": 9900000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/9900000.html"
+},
+{
+"n": 91,
+"price": 10000000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/10000000.html"
+},
+{
+"n": 92,
+"price": 10100000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/10100000.html"
+},
+{
+"n": 93,
+"price": 10200000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/10200000.html"
+},
+{
+"n": 94,
+"price": 10300000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/10300000.html"
+},
+{
+"n": 95,
+"price": 10400000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/10400000.html"
+},
+{
+"n": 96,
+"price": 10500000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/10500000.html"
+},
+{
+"n": 97,
+"price": 10600000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/10600000.html"
+},
+{
+"n": 98,
+"price": 10700000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/10700000.html"
+},
+{
+"n": 99,
+"price": 10800000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/10800000.html"
+},
+{
+"n": 100,
+"price": 10900000,
+"state": "open",
+"url": "https://teika-yen.github.io/p/10900000.html"
+}
+]
+}
